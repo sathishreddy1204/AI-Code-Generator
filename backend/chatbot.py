@@ -1,6 +1,7 @@
 
 
 import os
+import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -8,10 +9,17 @@ from google.genai import types
 # Load environment variables from .env
 load_dotenv()
 
+# Get Gemini API key from local .env or Streamlit Cloud secrets
+api_key = os.getenv("GEMINI_API_KEY")
+
+if not api_key:
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        api_key = None
+
 # Initialize Gemini client
-client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
-)
+client = genai.Client(api_key=api_key)
 
 
 def get_ai_response(messages):
@@ -53,7 +61,7 @@ def get_ai_response(messages):
         )
 
         return response.text
-
+    
     except Exception as e:
         error_message = str(e)
 
