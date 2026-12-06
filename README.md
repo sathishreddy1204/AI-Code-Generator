@@ -27,19 +27,31 @@ An AI-powered coding assistant built using Python, Streamlit, and Google Gemini 
 ## 📁 Project Structure
 
 ```text
+
 AI-Code-Generator/
 │
 ├── backend/
-│   └── chatbot.py
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── generator.py
+│   │   └── main.py
+│   ├── __init__.py
+│   ├── chatbot.py
+│   ├── requirements.txt
+│   └── .env.example
 │
 ├── frontend/
-│   └── app.py
+│   ├── src/
+│   │   ├── main.jsx
+│   │   └── styles.css
+│   ├── app.py
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
 │
-├── chatbot/              # Virtual environment (not uploaded)
-├── .env                  # API key (not uploaded)
 ├── .gitignore
-├── README.md
-└── chat_history.json     # Created when conversations are saved
+└── README.md
 ```
 
 ## ⚙️ Installation and Setup
@@ -47,7 +59,7 @@ AI-Code-Generator/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sathishreddy1204/AI-Code-Generator.git
 cd AI-Code-Generator
 ```
 
